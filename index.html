@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manikandan Vetrivel | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0b0f19;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 8%;
+      overflow: hidden;
+    }
+
+    /* Animated background (video-like) */
+    .bg-animation {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(99,102,241,0.25), transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(34,197,94,0.25), transparent 40%),
+                  radial-gradient(circle at 50% 50%, rgba(236,72,153,0.15), transparent 50%);
+      animation: bgMove 18s linear infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes bgMove {
+      0% { transform: scale(1) translate(0,0); }
+      50% { transform: scale(1.05) translate(-20px, 20px); }
+      100% { transform: scale(1.1) translate(20px, -20px); }
+    }
+
+    /* Floating shapes */
+    .shape {
+      position: absolute;
+      border: 2px solid rgba(255,255,255,0.15);
+      animation: float 10s infinite ease-in-out;
+      z-index: 2;
+    }
+
+    .shape.triangle {
+      width: 0;
+      height: 0;
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      border-bottom: 55px solid rgba(249,115,22,0.9);
+      border-top: none;
+    }
+
+    .shape.square {
+      width: 40px;
+      height: 40px;
+    }
+
+    .shape.circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(-30px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 0.6; }
+    }
+
+    /* CONTENT */
+    .content {
+      position: relative;
+      z-index: 3;
+      max-width: 700px;
+    }
+
+    .content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .content h1 span {
+      color: #6366f1;
+    }
+
+    .content p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #cbd5f5;
+    }
+
+    .cta {
+      margin-top: 2rem;
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      background: linear-gradient(135deg, #6366f1, #22c55e);
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .content h1 { font-size: 2.2rem; }
+      .content p { font-size: 1rem; }
+    }
+
+    /* GLOBAL SECTIONS */
+section {
+  padding: 80px 8%;
+  position: relative;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #22c55e);
+  border-radius: 10px;
+}
+
+/* GRID LAYOUT */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* MODULE / CARD */
+.module {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 30px;
+  backdrop-filter: blur(12px);
+  transition: 0.3s ease;
+}
+
+.module:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.module h3 {
+  margin-bottom: 15px;
+  color: #a5b4fc;
+}
+
+.module p, .module li {
+  color: #cbd5f5;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.module ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.module ul li {
+  margin-bottom: 8px;
+}
+
+/* SKILLS TAGS */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tag {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(34,197,94,0.25));
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.85rem;
+  transition: 0.3s ease;
+}
+
+.tag:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #6366f1, #22c55e);
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 30px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: linear-gradient(#6366f1, #22c55e);
+  border-radius: 10px;
+}
+
+.timeline-item {
+  margin-bottom: 40px;
+  padding-left: 30px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+.timeline-item h4 {
+  color: #a5b4fc;
+  margin-bottom: 5px;
+}
+
+.timeline-item em {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* FOOTER */
+footer {
+  padding: 40px 8%;
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+footer p {
+  margin-bottom: 8px;
+  color: #cbd5f5;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #6366f1;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  section {
+    padding: 60px 6%;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="bg-animation"></div>
+
+    <!-- Floating Shapes -->
+    <div class="shape triangle" style="top:20%; left:10%; animation-delay:0s"></div>
+    <div class="shape square" style="top:60%; left:15%; animation-delay:2s"></div>
+    <div class="shape circle" style="top:30%; left:80%; animation-delay:4s"></div>
+    <div class="shape square" style="top:70%; left:70%; animation-delay:6s"></div>
+
+    <!-- Content -->
+    <div class="content">
+      <h1>Hi, I'm <span>Manikandan</span></h1>
+      <p>I build modern websites & scalable web applications</p>
+      <a href="#projects" class="cta">View My Work</a>
+    </div>
+  </section>
+ <!-- ABOUT -->
+  <section>
+    <h2 class="section-title">About Me</h2>
+    <div class="grid">
+      <div class="module">
+        <h3>Professional Summary</h3>
+        <p>
+        Web Application Developer with 2.5+ years of experience delivering scalable, commercially successful solutions. Proven expertise in diagnosing and resolving critical SQL and backend performance issues through rapid analysis and root-cause identification. Strong focus on code quality, best practices, and system scalability to build high-performing applications. A collaborative team player who consistently contributes to successful project delivery, even under
+ tight timelines.
+        </p>
+      </div>
+      <div class="module">
+        <h3>What I Focus On</h3>
+        <ul>
+          <li>✔ Clean & maintainable code</li>
+          <li>✔ Backend performance optimization</li>
+          <li>✔ Azure cloud-native solutions</li>
+          <li>✔ Scalable application design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="tags">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">.NET</span>
+      <span class="tag">Java</span>
+      <span class="tag">PHP</span>
+      <span class="tag">MVC</span>
+      <span class="tag">LINQ</span>
+      <span class="tag">Kendo UI</span>
+      <span class="tag">Azure Functions</span>
+      <span class="tag">Blob Storage</span>
+      <span class="tag">SQL Server</span>
+      <span class="tag">MySQL</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>Software Engineer – Softura</h4>
+        <p><em>July 2023 – Present | Chennai</em></p>
+        <p>
+          	Developed scalable and maintainable code, ensuring long-term stability of the software.
+	Integrated new technologies into existing systems, increasing capabilities and improving overall performance.
+	Implemented effective debugging strategies, resulting in fewer software defects and increased reliability.
+	Analysed proposed technical solutions based on customer requirements.
+	Proved successful working within tight deadlines and a fast-paced environment.
+
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid">
+      <div class="module">
+        <h3>Komatsu University</h3>
+        <p><strong>Ongoing Project</strong></p>
+        <p>
+          Actively collaborating with a cross-functional team on the development of the Komatsu University web application, hosted on Microsoft Azure.
+        Contributing to backend development using Azure Functions to handle large-scale and long-running background jobs.
+        Working closely with stakeholders to identify requirements, address risks, and ensure smooth project execution toward on-time delivery.
+
+        </p>
+      </div>
+      <div class="module">
+        <h3>Banking Management System</h3>
+        <p><strong>College Project (2 Months)</strong></p>
+        <p>
+          Academic project implementing core banking operations,
+          account management, and security validations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <h2 class="section-title">Education</h2>
+    <div class="module">
+      <h3>B.Sc. Information Technology</h3>
+      <p>VHN Senthikumara Nadar College, Virudhunagar (2023)</p>
+      <p>12th & 10th – KVS Higher Secondary School, Virudhunagar</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>📧 manikandanvetrivel.it@gmail.com | 📍 Chennai</p>
+    <p>
+      <a href="https://www.linkedin.com/in/manikandan-vetrivel-8ba893258?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app   ">LinkedIn</a> | <a href="https://github.com/Manikandanvmk">GitHub</a>
+    </p>
+    <p>© 2025 Manikandan Vetrivel</p>
+  </footer>
+
+</body>
+</html>
